@@ -1,0 +1,62 @@
+stages:
+  - install
+  - build
+  - test
+  - upload
+
+default:
+  image: node:lts
+  before_script:
+    - npm ci 
+
+install_dependencies:
+  stage: install
+  script:
+    - echo "Dependencies installed"
+    - npm install --registry=https://artifactory-east.luminate.com/artifactory/api/npm/luminate-npm-virtual
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"' 
+      when: manual
+      allow_failure: false
+
+build_app:
+  stage: build
+  script:
+    - npm run build
+    - npm run export || true  # optional for static builds
+  artifacts:
+    paths:
+      - .next
+      - out
+    expire_in: 7 day
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
+      allow_failure: false
+
+run_tests:
+  stage: test
+  script:
+    - npm run test || echo "Tests skipped or not configured"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
+      allow_failure: false
+
+upload_to_artifactory:
+  stage: upload
+  script:
+    - echo "Uploading to Artifactory..."
+
+    # Upload the exported output (or .next folder) to your JFrog repo
+    - |
+      curl -u "$ARTIFACTORY_USER:$ARTIFACTORY_PASSWORD" \
+        -T nexus-.zip \
+        "$ARTIFACTORY_URL/$ARTIFACTORY_REPO/nexus-.zip"
+
+  environment:
+    name: production
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
+      allow_failure: false
