@@ -16,7 +16,7 @@ import {
   Cards,
   Radio,
   Badges,
-  Each
+  Each,
 } from 'turbify-ui-elements';
 import CheckboxGroup from './client/ChceboxGroup';
 import { GradientCard, GridLayout } from '@/components';
@@ -42,7 +42,7 @@ const Playground = () => {
   const { theme, setTheme } = useTheme();
   const [active, setActive] = useState('Alerts');
   const [showModal, setShowModal] = useState(false);
- const [value, setValue] = useState("a")
+  const [value, setValue] = useState('a');
   const [isLoading, setIsLoading] = useState(false);
   const [showSidebar, setShowSidebar] = useState(false);
   const [errors, setErrors] = React.useState<{
@@ -61,7 +61,7 @@ const Playground = () => {
   };
 
   const simulateToasts = () => {
-  toast.success('Success Toast: Operation completed successfully!');
+    toast.success('Success Toast: Operation completed successfully!');
     toast.error('Error Toast: Something went wrong.');
     toast.info('Info Toast: Here is some information for you.');
     toast.warn('Warning Toast: Be careful with this action.');
@@ -121,84 +121,225 @@ const Playground = () => {
   };
 
   const typography = [
-  // Display Styles
-  { label: 'Display-1 Title Case', className: 'display-1-title', text: 'Display-1' },
-  { label: 'Display-1 All Caps', className: 'display-1-caps', text: 'DISPLAY-1' },
-  { label: 'Display-2 Title Case', className: 'display-2-title', text: 'Display-2' },
-  { label: 'Display-2 All Caps', className: 'display-2-caps', text: 'DISPLAY-2' },
-  { label: 'Display-3 Title Case', className: 'display-3-title', text: 'Display-3' },
-  { label: 'Display-3 All Caps', className: 'display-3-caps', text: 'DISPLAY-3' },
-  { label: 'Display-4 Title Case', className: 'display-4-title', text: 'Display-4' },
-  { label: 'Display-4 All Caps', className: 'display-4-caps', text: 'DISPLAY-4' },
+    // Display Styles
+    {
+      label: 'Display-1 Title Case',
+      className: 'display-1-title',
+      text: 'Display-1',
+    },
+    {
+      label: 'Display-1 All Caps',
+      className: 'display-1-caps',
+      text: 'DISPLAY-1',
+    },
+    {
+      label: 'Display-2 Title Case',
+      className: 'display-2-title',
+      text: 'Display-2',
+    },
+    {
+      label: 'Display-2 All Caps',
+      className: 'display-2-caps',
+      text: 'DISPLAY-2',
+    },
+    {
+      label: 'Display-3 Title Case',
+      className: 'display-3-title',
+      text: 'Display-3',
+    },
+    {
+      label: 'Display-3 All Caps',
+      className: 'display-3-caps',
+      text: 'DISPLAY-3',
+    },
+    {
+      label: 'Display-4 Title Case',
+      className: 'display-4-title',
+      text: 'Display-4',
+    },
+    {
+      label: 'Display-4 All Caps',
+      className: 'display-4-caps',
+      text: 'DISPLAY-4',
+    },
 
-  // Heading Styles
-  { label: 'Heading-1 Bold', className: 'heading-1-bold', text: 'Heading-1' },
-  { label: 'Heading-1 Semi Bold', className: 'heading-1-semibold', text: 'Heading-1' },
-  { label: 'Heading-1 Medium', className: 'heading-1-medium', text: 'Heading-1' },
-  { label: 'Heading-1 Normal', className: 'heading-1-normal', text: 'Heading-1' },
+    // Heading Styles
+    { label: 'Heading-1 Bold', className: 'heading-1-bold', text: 'Heading-1' },
+    {
+      label: 'Heading-1 Semi Bold',
+      className: 'heading-1-semibold',
+      text: 'Heading-1',
+    },
+    {
+      label: 'Heading-1 Medium',
+      className: 'heading-1-medium',
+      text: 'Heading-1',
+    },
+    {
+      label: 'Heading-1 Normal',
+      className: 'heading-1-normal',
+      text: 'Heading-1',
+    },
 
-  { label: 'Heading-2 Bold', className: 'heading-2-bold', text: 'Heading-2' },
-  { label: 'Heading-2 Semi Bold', className: 'heading-2-semibold', text: 'Heading-2' },
-  { label: 'Heading-2 Medium', className: 'heading-2-medium', text: 'Heading-2' },
-  { label: 'Heading-2 Normal', className: 'heading-2-normal', text: 'Heading-2' },
+    { label: 'Heading-2 Bold', className: 'heading-2-bold', text: 'Heading-2' },
+    {
+      label: 'Heading-2 Semi Bold',
+      className: 'heading-2-semibold',
+      text: 'Heading-2',
+    },
+    {
+      label: 'Heading-2 Medium',
+      className: 'heading-2-medium',
+      text: 'Heading-2',
+    },
+    {
+      label: 'Heading-2 Normal',
+      className: 'heading-2-normal',
+      text: 'Heading-2',
+    },
 
-  { label: 'Heading-3 Bold', className: 'heading-3-bold', text: 'Heading-3' },
-  { label: 'Heading-3 Semi Bold', className: 'heading-3-semibold', text: 'Heading-3' },
-  { label: 'Heading-3 Medium', className: 'heading-3-medium', text: 'Heading-3' },
-  { label: 'Heading-3 Normal', className: 'heading-3-normal', text: 'Heading-3' },
+    { label: 'Heading-3 Bold', className: 'heading-3-bold', text: 'Heading-3' },
+    {
+      label: 'Heading-3 Semi Bold',
+      className: 'heading-3-semibold',
+      text: 'Heading-3',
+    },
+    {
+      label: 'Heading-3 Medium',
+      className: 'heading-3-medium',
+      text: 'Heading-3',
+    },
+    {
+      label: 'Heading-3 Normal',
+      className: 'heading-3-normal',
+      text: 'Heading-3',
+    },
 
-  { label: 'Heading-4 Bold', className: 'heading-4-bold', text: 'Heading-4' },
-  { label: 'Heading-4 Semi Bold', className: 'heading-4-semibold', text: 'Heading-4' },
-  { label: 'Heading-4 Medium', className: 'heading-4-medium', text: 'Heading-4' },
-  { label: 'Heading-4 Normal', className: 'heading-4-normal', text: 'Heading-4' },
+    { label: 'Heading-4 Bold', className: 'heading-4-bold', text: 'Heading-4' },
+    {
+      label: 'Heading-4 Semi Bold',
+      className: 'heading-4-semibold',
+      text: 'Heading-4',
+    },
+    {
+      label: 'Heading-4 Medium',
+      className: 'heading-4-medium',
+      text: 'Heading-4',
+    },
+    {
+      label: 'Heading-4 Normal',
+      className: 'heading-4-normal',
+      text: 'Heading-4',
+    },
 
-  // Body Styles
-  { label: 'Body-1 Extra Bold', className: 'body-1 weight-extrabold', text: 'This is body-1' },
-  { label: 'Body-1 Bold', className: 'body-1 weight-bold', text: 'This is body-1' },
-  { label: 'Body-1 Semi Bold', className: 'body-1 weight-semibold', text: 'This is body-1' },
-  { label: 'Body-1 Medium', className: 'body-1 weight-medium', text: 'This is body-1' },
-  { label: 'Body-1 Underlined', className: 'body-1 underline', text: 'This is body-1' },
+    // Body Styles
+    {
+      label: 'Body-1 Extra Bold',
+      className: 'body-1 weight-extrabold',
+      text: 'This is body-1',
+    },
+    {
+      label: 'Body-1 Bold',
+      className: 'body-1 weight-bold',
+      text: 'This is body-1',
+    },
+    {
+      label: 'Body-1 Semi Bold',
+      className: 'body-1 weight-semibold',
+      text: 'This is body-1',
+    },
+    {
+      label: 'Body-1 Medium',
+      className: 'body-1 weight-medium',
+      text: 'This is body-1',
+    },
+    {
+      label: 'Body-1 Underlined',
+      className: 'body-1 underline',
+      text: 'This is body-1',
+    },
 
-  { label: 'Body-2 Extra Bold', className: 'body-2 weight-extrabold', text: 'This is body-2' },
-  { label: 'Body-2 Bold', className: 'body-2 weight-bold', text: 'This is body-2' },
-  { label: 'Body-2 Semi Bold', className: 'body-2 weight-semibold', text: 'This is body-2' },
-  { label: 'Body-2 Medium', className: 'body-2 weight-medium', text: 'This is body-2' },
-  { label: 'Body-2 Underlined', className: 'body-2 underline', text: 'This is body-2' },
+    {
+      label: 'Body-2 Extra Bold',
+      className: 'body-2 weight-extrabold',
+      text: 'This is body-2',
+    },
+    {
+      label: 'Body-2 Bold',
+      className: 'body-2 weight-bold',
+      text: 'This is body-2',
+    },
+    {
+      label: 'Body-2 Semi Bold',
+      className: 'body-2 weight-semibold',
+      text: 'This is body-2',
+    },
+    {
+      label: 'Body-2 Medium',
+      className: 'body-2 weight-medium',
+      text: 'This is body-2',
+    },
+    {
+      label: 'Body-2 Underlined',
+      className: 'body-2 underline',
+      text: 'This is body-2',
+    },
 
-  // Caption Styles
-  { label: 'Caption Bold', className: 'caption weight-bold', text: 'This is caption' },
-  { label: 'Caption Semi Bold', className: 'caption weight-semibold', text: 'This is caption' },
-  { label: 'Caption Medium', className: 'caption weight-medium', text: 'This is caption' },
-  { label: 'Caption Underlined', className: 'caption underline', text: 'This is caption' },
-];
-
+    // Caption Styles
+    {
+      label: 'Caption Bold',
+      className: 'caption weight-bold',
+      text: 'This is caption',
+    },
+    {
+      label: 'Caption Semi Bold',
+      className: 'caption weight-semibold',
+      text: 'This is caption',
+    },
+    {
+      label: 'Caption Medium',
+      className: 'caption weight-medium',
+      text: 'This is caption',
+    },
+    {
+      label: 'Caption Underlined',
+      className: 'caption underline',
+      text: 'This is caption',
+    },
+  ];
 
   const renderComponent = () => {
     switch (active) {
       case 'Typography':
         return (
-    <div className="p-6 font-figtree">
-      <h2 className="text-2xl font-semibold mb-4">Typography Styles</h2>
-      <table className="w-full table-auto border-collapse border border-gray-300">
-        <thead>
-          <tr className="bg-gray-100">
-            <th className="border border-gray-300 px-4 py-2 text-left">Class Name</th>
-            <th className="border border-gray-300 px-4 py-2 text-left">Preview</th>
-          </tr>
-        </thead>
-        <tbody>
-          {typography.map((item, idx) => (
-            <tr key={idx} className="even:bg-gray-50">
-              <td className="border border-gray-300 px-4 py-2 font-mono text-sm text-gray-700">{item.className}</td>
-              <td className="border border-gray-300 px-4 py-2">
-                <span className={item.className}>{item.text}</span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+          <div className='p-6 font-figtree'>
+            <h2 className='text-2xl font-semibold mb-4'>Typography Styles</h2>
+            <table className='w-full table-auto border-collapse border border-gray-300'>
+              <thead>
+                <tr className='bg-gray-100'>
+                  <th className='border border-gray-300 px-4 py-2 text-left'>
+                    Class Name
+                  </th>
+                  <th className='border border-gray-300 px-4 py-2 text-left'>
+                    Preview
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {typography.map((item, idx) => (
+                  <tr key={idx} className='even:bg-gray-50'>
+                    <td className='border border-gray-300 px-4 py-2 font-mono text-sm text-gray-700'>
+                      {item.className}
+                    </td>
+                    <td className='border border-gray-300 px-4 py-2'>
+                      <span className={item.className}>{item.text}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
       case 'Alerts':
         return (
           <div>
@@ -221,42 +362,49 @@ const Playground = () => {
             <p className='text-xl text-gray-500 dark:text-white mb-2'>
               Use toast notifications for real-time alerts and messages.
             </p>
-            <div className="flex w-32"> {/* w-32 means width: 8rem (128px) */}
-            <Button onClick={simulateToasts} > Show Toasts</Button>
-
-</div>
+            <div className='flex w-32'>
+              {' '}
+              {/* w-32 means width: 8rem (128px) */}
+              <Button onClick={simulateToasts}> Show Toasts</Button>
+            </div>
           </div>
         );
       case 'Modal':
         const handleCancel = () => {
           setShowModal(false);
-        }
+        };
         const handleConfirm = () => {
           //confirm action
           setShowModal(false);
-        }
+        };
         return (
           <div>
             <h2 className='text-2xl font-semibold mb-2'>Modal</h2>
             <p className='text-xl text-gray-500 dark:text-white mb-2'>
               Modals let you overlay content and require user action.
             </p>
-            <Button onClick={()=>{setShowModal(true)}}>Open Popup</Button>
-            <div className="flex w-32"> {/* w-32 means width: 8rem (128px) */}
-            <Modal 
-              confirmText="Confirm" 
-              showClose={true} 
-              onCancel={handleCancel}
-              onConfirm={handleConfirm}
-              open={showModal} 
-              onOpenChange={setShowModal}
-              title="Modal Dialog"
-              cancelText='Cancel'
+            <Button
+              onClick={() => {
+                setShowModal(true);
+              }}
             >
-            <div className='body-1'>
-              Are you srue you want to confirm ? 
-            </div>
-          </Modal>
+              Open Popup
+            </Button>
+            <div className='flex w-32'>
+              {' '}
+              {/* w-32 means width: 8rem (128px) */}
+              <Modal
+                confirmText='Confirm'
+                showClose={true}
+                onCancel={handleCancel}
+                onConfirm={handleConfirm}
+                open={showModal}
+                onOpenChange={setShowModal}
+                title='Modal Dialog'
+                cancelText='Cancel'
+              >
+                <div className='body-1'>Are you srue you want to confirm ?</div>
+              </Modal>
             </div>
           </div>
         );
@@ -267,9 +415,8 @@ const Playground = () => {
             <p className='text-xl text-gray-500 dark:text-white mb-2'>
               Use spinners to show loading states during asynchronous tasks.
             </p>
-            <div className="flex w-32">
-            <Button onClick={simulateLoading} >Start Loading</Button>
-
+            <div className='flex w-32'>
+              <Button onClick={simulateLoading}>Start Loading</Button>
             </div>
             <OverlaySpinner show={isLoading} label='Loading...' />
           </div>
@@ -286,50 +433,53 @@ const Playground = () => {
         ] as const;
         const sizes = ['xsm', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
         return (
-    <div className="space-y-6 font-figtree">
-      <h2 className="text-2xl font-semibold">Turbify Buttons</h2>
-      <p className="text-lg text-gray-600 dark:text-white">
-        This shows all combinations of button variants, sizes, and icon styles.
-      </p>
+          <div className='space-y-6 font-figtree'>
+            <h2 className='text-2xl font-semibold'>Turbify Buttons</h2>
+            <p className='text-lg text-gray-600 dark:text-white'>
+              This shows all combinations of button variants, sizes, and icon
+              styles.
+            </p>
 
-      {variants.map((variant) => (
-        <div key={variant}>
-          <h3 className="text-xl font-medium"> variant="{variant}"</h3>
-          <div className="flex flex-col gap-4">
-            {sizes.map((size) => (
-              
-              <div key={size} className="flex flex-wrap gap-4 items-center">
-                <Button variant={variant} size={size}>
-                  {`${size}`}
-                </Button>
-                <Button variant={variant} size={size} iconLeft={true}>
-                  {`${size} iconLeft`}
-                </Button>
-                <Button variant={variant} size={size} iconRight={true}>
-                  {`${size} iconRight`}
-                </Button>
-                <Button variant={variant} size={size} disabled >
-                  {`${size} disabled`}
-                </Button>
-                <Button
-                  variant={variant}
-                  size={size}
-                  iconLeft={true}
-                  iconOnly
-                />
-                <Button
-                  variant={variant}
-                  size={size}
-                  iconRight={true}
-                  iconOnly
-                />
+            {variants.map((variant) => (
+              <div key={variant}>
+                <h3 className='text-xl font-medium'> variant="{variant}"</h3>
+                <div className='flex flex-col gap-4'>
+                  {sizes.map((size) => (
+                    <div
+                      key={size}
+                      className='flex flex-wrap gap-4 items-center'
+                    >
+                      <Button variant={variant} size={size}>
+                        {`${size}`}
+                      </Button>
+                      <Button variant={variant} size={size} iconLeft={true}>
+                        {`${size} iconLeft`}
+                      </Button>
+                      <Button variant={variant} size={size} iconRight={true}>
+                        {`${size} iconRight`}
+                      </Button>
+                      <Button variant={variant} size={size} disabled>
+                        {`${size} disabled`}
+                      </Button>
+                      <Button
+                        variant={variant}
+                        size={size}
+                        iconLeft={true}
+                        iconOnly
+                      />
+                      <Button
+                        variant={variant}
+                        size={size}
+                        iconRight={true}
+                        iconOnly
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
-        </div>
-      ))}
-    </div>
-  );
+        );
       case 'Sidebar':
         return (
           <div>
@@ -338,12 +488,9 @@ const Playground = () => {
               Sidebars can be used for navigation or additional content.
             </p>
             <div className='flex w-32'>
- <Button
-              buttonName='Show Sidebar'
-              onClick={() => setShowSidebar(true)}
-            />
+              <Button onClick={() => setShowSidebar(true)}>sideBar</Button>
             </div>
-           
+
             {showSidebar && (
               <Sidebar
                 isVisible={showSidebar}
@@ -354,41 +501,37 @@ const Playground = () => {
               >
                 <div className='p-4'>
                   <p>This is a sidebar with custom content.</p>
-                  <Button
-                    buttonName='Close'
-                    onClick={() => setShowSidebar(false)}
-                  />
+                  <Button onClick={() => setShowSidebar(false)}>close</Button>
                 </div>
               </Sidebar>
             )}
           </div>
         );
-        case 'Checkbox':
+      case 'Checkbox':
         return (
           <div>
-          
             <h2 className='text-2xl font-semibold mb-2'>Checkboxes</h2>
             <p className='text-xl text-gray-500 dark:text-white mb-2'>
               Checkbox inputs
             </p>
             <CheckboxGroup
               options={[
-                { label: "Apple", value: "apple" },
-                { label: "Banana", value: "banana" },
-                { label: "Cherry", value: "cherry" },
-                { label: "Date", value: "date" },
+                { label: 'Apple', value: 'apple' },
+                { label: 'Banana', value: 'banana' },
+                { label: 'Cherry', value: 'cherry' },
+                { label: 'Date', value: 'date' },
               ]}
-              size="2xl"
-              onChange={(selected) => console.log("Selected:", selected)}
+              size='2xl'
+              onChange={(selected) => console.log('Selected:', selected)}
             />
           </div>
         );
       case 'Radio':
-          const options = [
-            { label: "Option A", value: "a" },
-            { label: "Option B", value: "b" },
-            { label: "Option C", value: "c" }
-          ]
+        const options = [
+          { label: 'Option A', value: 'a' },
+          { label: 'Option B', value: 'b' },
+          { label: 'Option C', value: 'c' },
+        ];
 
         return (
           <div>
@@ -396,27 +539,27 @@ const Playground = () => {
             <p className='text-xl text-gray-500 dark:text-white mb-2'>
               Radio Group Vertical
             </p>
-            <div className="p-4">
-            <Radio
-              options={options}
-              value={value}
-              onChange={setValue}
-              size="md"
-              orientation="vertical"
-            />
-          </div>
-          <p className='text-xl text-gray-500 dark:text-white mb-2'>
+            <div className='p-4'>
+              <Radio
+                options={options}
+                value={value}
+                onChange={setValue}
+                size='md'
+                orientation='vertical'
+              />
+            </div>
+            <p className='text-xl text-gray-500 dark:text-white mb-2'>
               Radio Group Horizontal
             </p>
-            <div className="p-4">
-            <Radio
-              options={options}
-              value={value}
-              onChange={setValue}
-              size="md"
-              orientation="horizontal"
-            />
-          </div>
+            <div className='p-4'>
+              <Radio
+                options={options}
+                value={value}
+                onChange={setValue}
+                size='md'
+                orientation='horizontal'
+              />
+            </div>
           </div>
         );
       case 'Text Input':
@@ -464,7 +607,7 @@ const Playground = () => {
               />
             </div>
 
-            <Button type='submit' >Login</Button>
+            <Button type='submit'>Login</Button>
           </form>
         );
       case 'Text Area':
@@ -507,7 +650,7 @@ const Playground = () => {
 
             {/* Tooltip on button */}
             <Tooltip message='This is a tooltip on a button'>
-              <Button buttonName='Hover on me' size='lg' />
+              <Button size='lg'>hover on me</Button>
             </Tooltip>
 
             {/* Disabled textarea with tooltip */}
@@ -532,10 +675,10 @@ const Playground = () => {
             {/* Tooltip examples with different positions */}
             <div className='flex gap-4 mt-4'>
               <Tooltip message='Tooltip a disabled button'>
-                <Button disabled={true} buttonName='Disabled Button' />
+                <Button disabled={true}>Disabled Button</Button>
               </Tooltip>
               <Tooltip message='Tooltip a dummy'>
-                <Button isLoading={true} buttonName='Loading Button' />
+                <Button isLoading={true}>Loading Button</Button>
               </Tooltip>
             </div>
           </div>
@@ -668,7 +811,7 @@ const Playground = () => {
                           {'$19.99/month'}
                         </p>
                         <div className='flex gap-3 py-2'>
-                          <Button buttonName='Learn More' />
+                          <Button>Learn More</Button>
                         </div>
                       </div>
                     </Cards>
@@ -685,7 +828,6 @@ const Playground = () => {
 
   return (
     <>
-      
       <GradientCard userName='Pavan Padaki' />
       <div className='flex h-screen'>
         <div className='w-64 bg-gray-100 dark:bg-gray-900 p-4 border-r border-gray-200 dark:border-gray-700'>

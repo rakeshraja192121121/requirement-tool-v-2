@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
@@ -120,6 +121,7 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    font-family: 'Roboto', sans-serif;
   }
   body {
     @apply bg-background text-foreground;
@@ -127,6 +129,34 @@
 }
 
 @layer utilities {
+  /* === ICONS === */
+  .edit-icon {
+    @apply text-blue-600;
+  }
+  .delete-icon {
+    @apply text-red-600;
+  }
+
+  /* === BUTTONS === */
+  .cancel-button {
+    @apply bg-gray-500 text-white hover:bg-gray-600;
+    background-color: #6b7280 !important;
+    color: white !important;
+    padding: 0.5rem 1.5rem !important;
+    border-radius: 0.375rem !important;
+    font-weight: 500 !important;
+    min-width: 80px !important;
+  }
+  .save-button {
+    @apply bg-green-600 text-white hover:bg-green-700;
+    background-color: #059669 !important;
+    color: white !important;
+    padding: 0.5rem 1.5rem !important;
+    border-radius: 0.375rem !important;
+    font-weight: 500 !important;
+    min-width: 80px !important;
+  }
+
   /* === DISPLAY === */
   .display-1-title {
     @apply text-[80px] leading-[120px] tracking-[-0.01em] font-extrabold capitalize;
@@ -280,4 +310,37 @@
   100% {
     opacity: 0;
   }
+}
+
+/* Rich Text Editor Styles */
+.editor-placeholder:empty:before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+  pointer-events: none;
+  display: block;
+}
+
+.editor-placeholder table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 10px 0;
+}
+
+.editor-placeholder table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+}
+
+.editor-placeholder p {
+  margin: 8px 0;
+}
+
+.editor-placeholder h1, .editor-placeholder h2, .editor-placeholder h3 {
+  margin: 16px 0 8px 0;
+  font-weight: bold;
+}
+
+.editor-placeholder ul, .editor-placeholder ol {
+  margin: 8px 0;
+  padding-left: 20px;
 }

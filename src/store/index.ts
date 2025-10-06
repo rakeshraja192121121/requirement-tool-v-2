@@ -2,6 +2,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import { persistStore, persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 import rootReducer from './rootReducer';
+import projectReducer from '../features/project/projectSlice';
 
 const persistConfig = {
   key: 'root',
@@ -18,7 +19,10 @@ const persistedReducer = persistReducer(persistConfig, rootReducer);
 // };
 
 export const store = configureStore({
-  reducer: persistedReducer,
+  reducer: {
+    root: persistedReducer,
+    project: projectReducer,
+  },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       immutableCheck: false,

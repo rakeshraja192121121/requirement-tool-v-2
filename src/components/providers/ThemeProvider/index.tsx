@@ -2,7 +2,8 @@
 
 import * as React from 'react';
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
-import { Header, SnackBarWrapper, useMobileView } from 'turbify-ui-elements';
+import { SnackBarWrapper, useMobileView } from 'turbify-ui-elements';
+import Header from '@/components/ui/Header';
 import { useMounted } from '@/hooks/useMounted';
 // import ReduxProvider from '@/store/provider';
 import { ApolloProvider } from '@apollo/client';
@@ -14,40 +15,39 @@ import {
   ChatDots,
   Display,
   BoxArrowRight,
-} from "react-bootstrap-icons";
+} from 'react-bootstrap-icons';
 const userMenuItems = [
   {
-    label: "My Profile",
+    label: 'My Profile',
     icon: <Person size={18} />,
-    href: "https://login.turbify.com/accountinfo",
+    href: 'https://login.turbify.com/accountinfo',
     newTab: true,
   },
   {
-    label: "Billing & Information",
+    label: 'Billing & Information',
     icon: <CashCoin size={18} />,
-    href: "https://www.turbify.com/my-services",
+    href: 'https://www.turbify.com/my-services',
     newTab: true,
   },
   {
-    label: "Help Center",
+    label: 'Help Center',
     icon: <ChatDots size={18} />,
-    href: "https://help.turbify.com/s/",
+    href: 'https://help.turbify.com/s/',
     newTab: true,
   },
   {
-    label: "System Updates",
+    label: 'System Updates',
     icon: <Display size={18} />,
-    href: "https://help.turbify.com/s/system-status",
+    href: 'https://help.turbify.com/s/system-status',
     newTab: true,
   },
   {
-    label: "Sign Out",
+    label: 'Sign Out',
     icon: <BoxArrowRight size={18} />,
-    href: "/logout",
+    href: '/logout',
     newTab: false,
   },
 ];
-
 
 export function ThemeProvider({
   children,
@@ -56,19 +56,25 @@ export function ThemeProvider({
   const mounted = useMounted();
   const isMobileView = useMobileView();
 
-  const notificationNode =  (
-      <div className="min-w-[250px] max-w-sm p-4 bg-white rounded-md shadow-lg border border-gray-200 space-y-3">
-    <h2 className="text-lg font-semibold text-gray-800">Notifications</h2>
-    <p className="text-sm text-gray-600">
-      We can put multiple notifications here.
-    </p>
-    <div className="space-y-1 text-sm text-gray-700">
-      <div className="px-2 py-1 rounded hover:bg-gray-100 cursor-pointer">🔔 Notification 1</div>
-      <div className="px-2 py-1 rounded hover:bg-gray-100 cursor-pointer">📦 Notification 2</div>
-      <div className="px-2 py-1 rounded hover:bg-gray-100 cursor-pointer">📢 Notification 3</div>
+  const notificationNode = (
+    <div className='min-w-[250px] max-w-sm p-4 bg-white rounded-md shadow-lg border border-gray-200 space-y-3'>
+      <h2 className='text-lg font-semibold text-gray-800'>Notifications</h2>
+      <p className='text-sm text-gray-600'>
+        We can put multiple notifications here.
+      </p>
+      <div className='space-y-1 text-sm text-gray-700'>
+        <div className='px-2 py-1 rounded hover:bg-gray-100 cursor-pointer'>
+          🔔 Notification 1
+        </div>
+        <div className='px-2 py-1 rounded hover:bg-gray-100 cursor-pointer'>
+          📦 Notification 2
+        </div>
+        <div className='px-2 py-1 rounded hover:bg-gray-100 cursor-pointer'>
+          📢 Notification 3
+        </div>
+      </div>
     </div>
-  </div>
-    )
+  );
 
   if (!mounted) return null;
   return (

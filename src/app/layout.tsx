@@ -1,13 +1,8 @@
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
+
 import { GoogleTagManager } from '@next/third-parties/google';
 import type { Metadata } from 'next';
-import { Figtree } from 'next/font/google';
 import './globals.css';
-const figtree = Figtree({
-  subsets: ['latin'],
-  variable: '--font-figtree',
-  display: 'swap',
-});
 const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_ID || '';
 process.env.NODE_ENV !== 'development' &&
   (['log', 'debug', 'warn', 'error', 'info'] as Array<keyof Console>).forEach(
@@ -59,7 +54,8 @@ export default function RootLayout({
           href='https://sep.turbifycdn.com/yf/nrp/image/turbify/Turbify_favicon.svg'
         ></link>
       </head>
-      <body className={`${figtree?.className} antialiased overflow-x-hidden`}>
+      <body className={`font-sans antialiased overflow-x-hidden`}>
+        
         <ThemeProvider
           attribute='class'
           defaultTheme='light'
@@ -68,6 +64,7 @@ export default function RootLayout({
         >
           {children}
         </ThemeProvider>
+      
       </body>
     </html>
   );

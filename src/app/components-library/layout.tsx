@@ -8,12 +8,7 @@ interface Props {
 
 const layout: React.FC<Props> = ({ children }: Props) => {
   const isMobileView = useMobileView();
-  return (
-    <React.Fragment>
-      
-      {children}
-    </React.Fragment>
-  );
+  return <React.Fragment>{children}</React.Fragment>;
 };
 
 export default layout;
